@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Struktur Organisasi PKK RW 02 – Desa Nania</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --forest:   #0a2e1a;
+    --moss:     #1a5c35;
+    --leaf:     #2d8653;
+    --sage:     #4caf78;
+    --mint:     #a8d5b8;
+    --foam:     #e8f5ee;
+    --cream:    #faf7f0;
+    --gold:     #c9922a;
+    --gold-lt:  #e8c068;
+    --earth:    #5c3d1e;
+    --white:    #ffffff;
+    --ink:      #0d1f12;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ─── BOTANICAL BACKGROUND ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 20%, rgba(45,134,83,.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 90% 80%, rgba(10,46,26,.07) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 50% 50%, rgba(168,213,184,.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* SVG leaf decorations */
+  .leaf-deco {
+    position: fixed; pointer-events: none; z-index: 0; opacity: .08;
+  }
+  .leaf-deco.tl { top: -60px; left: -40px; transform: rotate(-20deg); }
+  .leaf-deco.br { bottom: -60px; right: -40px; transform: rotate(160deg); }
+  .leaf-deco.tr { top: 30px; right: -50px; transform: rotate(40deg); }
+
+  /* ─── WRAPPER ─── */
+  .page {
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: relative;
+    background: linear-gradient(160deg, var(--forest) 0%, var(--moss) 60%, #1e7a44 100%);
+    border-radius: 0 0 40px 40px;
+    padding: 44px 40px 64px;
+    margin-bottom: 52px;
+    overflow: visible;
+    box-shadow: 0 20px 60px rgba(10,46,26,.35);
+  }
+
+  /* Clip only the background, not the text */
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: 0 0 40px 40px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle 300px at 15% 80%, rgba(201,146,42,.15), transparent),
+      radial-gradient(circle 200px at 85% 20%, rgba(255,255,255,.06), transparent);
+    pointer-events: none;
+  }
+
+  /* Decorative gold arc — pushed further down so it doesn't overlap text */
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: 50%; transform: translateX(-50%);
+    width: 110%; height: 62px;
+    background: var(--cream);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    z-index: 0;
+  }
+
+  .header-inner {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 6px;
+  }
+
+  .header-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,146,42,.18);
+    border: 1px solid rgba(201,146,42,.4);
+    border-radius: 30px;
+    padding: 5px 16px;
+    font-size: 11px; font-weight: 600; letter-spacing: .12em;
+    color: var(--gold-lt);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    backdrop-filter: blur(8px);
+    animation: fadeDown .6s ease both;
+  }
+
+  .header-emblem {
+    width: 72px; height: 72px;
+    background: conic-gradient(var(--gold) 0deg, var(--gold-lt) 90deg, var(--gold) 180deg, #a07018 270deg, var(--gold) 360deg);
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 4px rgba(201,146,42,.3), 0 8px 30px rgba(0,0,0,.4);
+    margin-bottom: 4px;
+    animation: fadeDown .5s ease both;
+  }
+  .header-emblem span {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 18px; color: var(--forest); line-height: 1;
+  }
+  .header-emblem small {
+    font-size: 9px; font-weight: 700; color: var(--forest); letter-spacing: .08em;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 900;
+    color: var(--gold-lt);
+    letter-spacing: .02em;
+    text-align: center;
+    line-height: 1.2;
+    animation: fadeDown .7s .1s ease both;
+  }
+
+  header h2 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(12px, 2vw, 15px);
+    font-weight: 400;
+    color: rgba(255,255,255,.75);
+    text-align: center;
+    letter-spacing: .04em;
+    animation: fadeDown .7s .2s ease both;
+  }
+
+  .header-meta {
+    display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;
+    margin-top: 10px;
+    animation: fadeDown .7s .3s ease both;
+  }
+  .header-meta span {
+    font-size: 11px; color: rgba(168,213,184,.8);
+    letter-spacing: .06em;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .header-meta span::before {
+    content: '◆'; color: var(--gold); font-size: 6px;
+  }
+
+  /* Gold divider */
+  .gold-line {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-lt), var(--gold), transparent);
+    margin: 12px 0 0;
+  }
+
+  /* ─── SECTION LABEL ─── */
+  .section-label {
+    text-align: center; margin-bottom: 36px;
+    animation: fadeUp .7s .4s ease both; opacity: 0;
+    animation-fill-mode: forwards;
+  }
+  .section-label h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 13px; font-weight: 400;
+    color: var(--moss);
+    letter-spacing: .2em; text-transform: uppercase;
+    position: relative; display: inline-block;
+  }
+  .section-label h3::before,
+  .section-label h3::after {
+    content: ''; display: inline-block;
+    width: 40px; height: 1px;
+    background: var(--sage);
+    vertical-align: middle; margin: 0 12px;
+  }
+
+  /* ─── ORG CHART ─── */
+  .org-chart {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0;
+  }
+
+  /* ─── CARD ─── */
+  .card {
+    position: relative;
+    background: white;
+    border-radius: 16px;
+    padding: 16px 28px;
+    min-width: 200px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(10,46,26,.1), 0 1px 4px rgba(10,46,26,.08);
+    border: 1px solid rgba(45,134,83,.12);
+    transition: transform .25s ease, box-shadow .25s ease;
+    cursor: default;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(10,46,26,.18), 0 2px 8px rgba(10,46,26,.1);
+  }
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(90deg, var(--leaf), var(--sage));
+  }
+
+  .card-role {
+    font-size: 10px; font-weight: 600; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--moss);
+    margin-bottom: 4px;
+  }
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--forest);
+    line-height: 1.3;
+  }
+
+  /* ─── KETUA CARD ─── */
+  .card.ketua {
+    background: linear-gradient(135deg, var(--forest) 0%, var(--moss) 100%);
+    border-color: rgba(201,146,42,.4);
+    min-width: 240px;
+    padding: 20px 36px;
+    box-shadow: 0 8px 40px rgba(10,46,26,.35), 0 2px 8px rgba(10,46,26,.2);
+  }
+  .card.ketua::before {
+    background: linear-gradient(90deg, var(--gold), var(--gold-lt), var(--gold));
+  }
+  .card.ketua .card-role { color: var(--gold-lt); letter-spacing: .18em; }
+  .card.ketua .card-name { color: var(--white); font-size: 18px; }
+
+  /* ─── MID LEVEL CARDS ─── */
+  .card.mid {
+    background: linear-gradient(135deg, #1a5c35 0%, #2d7a4f 100%);
+    border-color: rgba(201,146,42,.25);
+  }
+  .card.mid .card-role { color: var(--mint); }
+  .card.mid .card-name { color: var(--white); font-size: 14px; }
+
+  /* ─── BIDANG CARDS ─── */
+  .card.bidang {
+    background: white;
+    border-top: none;
+  }
+  .card.bidang::before {
+    background: linear-gradient(90deg, var(--sage), var(--mint));
+  }
+  .card.bidang .card-role { color: var(--leaf); }
+  .card.bidang .card-name { color: var(--forest); font-size: 13px; }
+
+  /* ─── CONNECTOR LINES ─── */
+  .connector-v {
+    width: 2px; background: linear-gradient(180deg, var(--sage), var(--mint));
+    flex-shrink: 0; position: relative;
+  }
+  .connector-v.short { height: 28px; margin: 0 auto; }
+  .connector-v.med   { height: 36px; margin: 0 auto; }
+
+  .row-level {
+    display: flex; align-items: flex-start; justify-content: center;
+    gap: 0; width: 100%;
+    position: relative;
+  }
+
+  /* horizontal bridge */
+  .h-bridge {
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: flex-start;
+    width: 100%;
+  }
+
+  .branch-wrap {
+    display: flex; flex-direction: column; align-items: center;
+  }
+
+  /* Row for 2 items */
+  .row-2 {
+    display: flex; gap: 32px; justify-content: center;
+    width: 100%;
+    animation: fadeUp .6s ease both;
+  }
+  .row-2 .branch-wrap { flex: 1; max-width: 260px; }
+
+  /* Row for 3 items */
+  .row-3 {
+    display: flex; gap: 20px; justify-content: center;
+    width: 100%;
+    animation: fadeUp .6s ease both;
+  }
+  .row-3 .branch-wrap { flex: 1; max-width: 280px; }
+
+  /* Row for 1 center */
+  .row-1 {
+    display: flex; justify-content: center;
+    width: 100%;
+  }
+
+  /* Horizontal line across tops of branches */
+  .h-line-wrap {
+    display: flex; align-items: flex-start; justify-content: center;
+    width: 100%; position: relative; height: 28px;
+  }
+  .h-line-wrap .h-bar {
+    position: absolute; top: 0; height: 2px;
+    background: linear-gradient(90deg, transparent 0%, var(--sage) 10%, var(--mint) 50%, var(--sage) 90%, transparent 100%);
+    left: 10%; right: 10%;
+  }
+  .h-line-wrap .v-drop {
+    position: absolute; top: 0; width: 2px; height: 100%;
+    background: linear-gradient(180deg, var(--sage), var(--mint));
+    left: 50%; transform: translateX(-50%);
+  }
+
+  /* For 2-branch */
+  .h-line-wrap.split-2 .v-drop-left  { position: absolute; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--sage), var(--mint)); }
+  .h-line-wrap.split-2 .v-drop-right { position: absolute; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--sage), var(--mint)); }
+
+  /* For 3-branch */
+  .h-line-wrap.split-3 .v-drop-left   { position: absolute; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--sage), var(--mint)); }
+  .h-line-wrap.split-3 .v-drop-center { position: absolute; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--sage), var(--mint)); left: 50%; transform: translateX(-50%); }
+  .h-line-wrap.split-3 .v-drop-right  { position: absolute; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--sage), var(--mint)); }
+
+  /* stagger animations */
+  .row-2 .branch-wrap:nth-child(1) .card { animation: fadeUp .6s .1s ease both; }
+  .row-2 .branch-wrap:nth-child(2) .card { animation: fadeUp .6s .2s ease both; }
+  .row-3 .branch-wrap:nth-child(1) .card { animation: fadeUp .6s .15s ease both; }
+  .row-3 .branch-wrap:nth-child(2) .card { animation: fadeUp .6s .25s ease both; }
+  .row-3 .branch-wrap:nth-child(3) .card { animation: fadeUp .6s .35s ease both; }
+
+  /* ─── DESCRIPTION PANEL ─── */
+  .desc-panel {
+    margin-top: 64px;
+    background: linear-gradient(135deg, var(--forest) 0%, #0f3820 100%);
+    border-radius: 24px;
+    padding: 36px 44px;
+    border: 1px solid rgba(201,146,42,.25);
+    box-shadow: 0 16px 60px rgba(10,46,26,.25);
+    position: relative; overflow: hidden;
+    animation: fadeUp .8s .5s ease both; opacity: 0;
+    animation-fill-mode: forwards;
+  }
+  .desc-panel::before {
+    content: '';
+    position: absolute; top: 0; left: 0; bottom: 0; width: 5px;
+    background: linear-gradient(180deg, var(--gold), var(--gold-lt), var(--gold));
+    border-radius: 24px 0 0 24px;
+  }
+  .desc-panel::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle 400px at 80% 50%, rgba(168,213,184,.04), transparent);
+    pointer-events: none;
+  }
+
+  .desc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--gold-lt);
+    letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(201,146,42,.25);
+  }
+
+  .desc-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+  }
+  .desc-grid p {
+    font-size: 12.5px; line-height: 1.85;
+    color: rgba(168,213,184,.85);
+    font-weight: 300;
+  }
+  .desc-grid p strong {
+    color: var(--gold-lt); font-weight: 600;
+  }
+
+  /* ─── QR SECTION ─── */
+  .qr-section {
+    margin-top: 48px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 36px; flex-wrap: wrap;
+    animation: fadeUp .8s .6s ease both; opacity: 0;
+    animation-fill-mode: forwards;
+  }
+
+  .qr-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 32px;
+    text-align: center;
+    border: 1px solid rgba(45,134,83,.15);
+    box-shadow: 0 8px 32px rgba(10,46,26,.1);
+    position: relative; overflow: hidden;
+  }
+  .qr-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-lt), var(--gold));
+  }
+
+  #qrcode {
+    display: flex; justify-content: center;
+    margin: 0 auto 14px;
+  }
+  #qrcode canvas, #qrcode img {
+    border-radius: 8px;
+    border: 3px solid var(--foam);
+  }
+
+  .qr-label {
+    font-size: 11px; font-weight: 600; letter-spacing: .1em;
+    color: var(--moss); text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .qr-url {
+    font-size: 11px; color: #aaa; word-break: break-all;
+    max-width: 200px;
+  }
+
+  .qr-info {
+    max-width: 340px;
+  }
+  .qr-info h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; color: var(--forest);
+    margin-bottom: 10px;
+  }
+  .qr-info p {
+    font-size: 13px; color: #666; line-height: 1.7; margin-bottom: 16px;
+  }
+  .qr-steps {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .qr-step {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; color: #555;
+  }
+  .qr-step-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--leaf), var(--sage));
+    color: white; font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    margin-top: 48px; text-align: center;
+    padding: 24px 0;
+    border-top: 1px solid rgba(45,134,83,.15);
+    animation: fadeUp .8s .7s ease both; opacity: 0;
+    animation-fill-mode: forwards;
+  }
+  footer p { font-size: 11px; color: #aaa; letter-spacing: .06em; }
+  footer strong { color: var(--sage); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-gold {
+    0%,100% { box-shadow: 0 0 0 0 rgba(201,146,42,.4); }
+    50%      { box-shadow: 0 0 0 8px rgba(201,146,42,0); }
+  }
+  .card.ketua { animation: pulse-gold 3s 2s infinite, fadeUp .7s .1s ease both; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 680px) {
+    header { padding: 36px 20px 32px; border-radius: 0 0 28px 28px; }
+    .desc-grid { grid-template-columns: 1fr; }
+    .row-3 { flex-direction: column; align-items: center; gap: 0; }
+    .row-3 .branch-wrap { max-width: 300px; width: 100%; }
+    .row-2 .branch-wrap { max-width: 300px; }
+    .qr-info { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Leaf decorations -->
+<svg class="leaf-deco tl" width="300" height="300" viewBox="0 0 300 300">
+  <path d="M20,280 Q80,20 280,20 Q200,150 20,280Z" fill="#0a2e1a"/>
+  <path d="M20,280 Q150,100 200,30" stroke="#1a5c35" stroke-width="3" fill="none"/>
+  <path d="M20,280 Q100,140 160,60" stroke="#1a5c35" stroke-width="2" fill="none"/>
+</svg>
+<svg class="leaf-deco br" width="300" height="300" viewBox="0 0 300 300">
+  <path d="M20,280 Q80,20 280,20 Q200,150 20,280Z" fill="#0a2e1a"/>
+  <path d="M20,280 Q150,100 200,30" stroke="#1a5c35" stroke-width="3" fill="none"/>
+</svg>
+<svg class="leaf-deco tr" width="200" height="200" viewBox="0 0 200 200">
+  <path d="M10,190 Q60,10 190,10 Q130,100 10,190Z" fill="#0a2e1a"/>
+</svg>
+
+<div class="page">
+
+  <!-- ═══ HEADER ═══ -->
+  <header>
+    <div class="header-inner">
+      <div class="header-badge">Keputusan Kades No. 04 Tahun 2025</div>
+      <div class="header-emblem">
+        <span>PKK</span>
+        <small>RW 02</small>
+      </div>
+      <h1>Struktur Organisasi PKK</h1>
+      <h2>Kelompok Pemberdayaan dan Kesejahteraan Keluarga</h2>
+      <div class="header-meta">
+        <span>Tingkat RW 02</span>
+        <span>Desa Nania, Kec. Teluk Ambon Baguala</span>
+        <span>Kota Ambon</span>
+        <span>Masa Bakti 2025–2031</span>
+      </div>
+      <div class="gold-line"></div>
+    </div>
+  </header>
+
+  <!-- ═══ ORG CHART ═══ -->
+  <div class="section-label">
+    <h3>Bagan Kepengurusan</h3>
+  </div>
+
+  <div class="org-chart">
+
+    <!-- KETUA -->
+    <div class="row-1">
+      <div class="card ketua">
+        <div class="card-role">Ketua</div>
+        <div class="card-name">Ny. Munarti</div>
+      </div>
+    </div>
+
+    <!-- connector → 2 branch -->
+    <div class="connector-v short" style="height:24px;"></div>
+    <div style="width:100%;max-width:560px;position:relative;">
+      <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:2px;height:100%;background:linear-gradient(180deg,var(--sage),var(--mint));"></div>
+      <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);height:2px;width:55%;background:linear-gradient(90deg,transparent,var(--sage),var(--mint),var(--sage),transparent);"></div>
+      <div style="position:absolute;top:0;left:22.5%;width:2px;height:100%;background:linear-gradient(180deg,var(--sage),var(--mint));"></div>
+      <div style="position:absolute;top:0;right:22.5%;width:2px;height:100%;background:linear-gradient(180deg,var(--sage),var(--mint));"></div>
+      <div style="height:28px;"></div>
+    </div>
+
+    <!-- SEKRETARIS + BENDAHARA -->
+    <div class="row-2" style="max-width:560px;">
+      <div class="branch-wrap">
+        <div class="card mid">
+          <div class="card-role">Sekretaris</div>
+          <div class="card-name">Ny. Rosita</div>
+        </div>
+      </div>
+      <div class="branch-wrap">
+        <div class="card mid">
+          <div class="card-role">Bendahara</div>
+          <div class="card-name">Ny. Rosmawati Maros</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- connector → 3 branch -->
+    <div class="connector-v short" style="height:28px;margin:0 auto;width:2px;background:linear-gradient(180deg,var(--sage),var(--mint));"></div>
+    <div style="width:100%;position:relative;">
+      <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:2px;height:100%;background:linear-gradient(180deg,var(--sage),var(--mint));"></div>
+      <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);height:2px;width:78%;background:linear-gradient(90deg,transparent,var(--sage),var(--mint),var(--sage),transparent);"></div>
+      <div style="position:absolute;top:0;left:11%;width:2px;height:100%;background:linear-gradient(180deg,var(--sage),var(--mint));"></div>
+      <div style="position:absolute;top:0;right:11%;width:2px;height:100%;background:linear-gradient(180deg,var(--sage),var(--mint));"></div>
+      <div style="height:28px;"></div>
+    </div>
+
+    <!-- 3 BIDANG -->
+    <div class="row-3">
+      <div class="branch-wrap">
+        <div class="card bidang">
+          <div class="card-role">Bidang Pembinaan Karakter Keluarga</div>
+          <div class="card-name">Ny. Siti Ren'el</div>
+        </div>
+      </div>
+      <div class="branch-wrap">
+        <div class="card bidang">
+          <div class="card-role">Bidang Pendidikan &amp; Peningkatan Ekonomi</div>
+          <div class="card-name">Ny. Yuni Zulhijah</div>
+        </div>
+      </div>
+      <div class="branch-wrap">
+        <div class="card bidang">
+          <div class="card-role">Bidang Penguatan Ketahanan Keluarga</div>
+          <div class="card-name">Ny. Fitriawati</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- connector → 1 -->
+    <div style="width:2px;height:28px;background:linear-gradient(180deg,var(--sage),var(--mint));margin:0 auto;"></div>
+
+    <!-- BIDANG KESEHATAN -->
+    <div class="row-1">
+      <div class="card bidang" style="min-width:300px;">
+        <div class="card-role">Bidang Kesehatan Keluarga &amp; Lingkungan</div>
+        <div class="card-name">Suyanti &nbsp;·&nbsp; Ny. Rasni Rusli</div>
+      </div>
+    </div>
+
+  </div>
+  <!-- end org-chart -->
+
+  <!-- ═══ DESCRIPTION ═══ -->
+  <div class="desc-panel">
+    <div class="desc-title">Tentang PKK — Pemberdayaan dan Kesejahteraan Keluarga</div>
+    <div class="desc-grid">
+      <p>
+        <strong>PKK</strong> adalah gerakan nasional dalam pembangunan masyarakat yang tumbuh dari, oleh, dan untuk masyarakat, guna mewujudkan keluarga yang beriman, bertaqwa, berakhlak mulia, sehat, sejahtera, maju, mandiri, dengan kesetaraan dan keadilan gender serta kesadaran hukum dan lingkungan hidup.
+      </p>
+      <p>
+        PKK RW 02 melaksanakan <strong>10 Program Pokok PKK</strong>: Penghayatan &amp; Pengamalan Pancasila, Gotong Royong, Pangan, Sandang, Perumahan &amp; Tatalaksana Rumah Tangga, Pendidikan &amp; Keterampilan, Kesehatan, Pengembangan Kehidupan Berkoperasi, Kelestarian Lingkungan Hidup, serta Perencanaan Sehat.
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══ QR CODE ═══ -->
+  <div class="qr-section">
+    <div class="qr-card">
+      <div id="qrcode"></div>
+      <div class="qr-label">Scan untuk melihat bagan</div>
+      <div class="qr-url" id="qr-url-label"></div>
+    </div>
+    <div class="qr-info">
+      <h4>Akses Digital PKK RW 02</h4>
+      <p>Bagikan halaman ini kepada anggota PKK, warga RW 02, atau pihak terkait melalui link atau scan QR Code di samping.</p>
+      <div class="qr-steps">
+        <div class="qr-step">
+          <div class="qr-step-num">1</div>
+          <span>Buka kamera ponsel Anda</span>
+        </div>
+        <div class="qr-step">
+          <div class="qr-step-num">2</div>
+          <span>Arahkan ke QR Code di samping</span>
+        </div>
+        <div class="qr-step">
+          <div class="qr-step-num">3</div>
+          <span>Ketuk tautan yang muncul untuk membuka</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <p>Ditetapkan di <strong>Desa Nania</strong> &nbsp;·&nbsp; Kecamatan Teluk Ambon Baguala &nbsp;·&nbsp; Kota Ambon<br>
+    <strong>Masa Bakti 2025–2031</strong> &nbsp;·&nbsp; Keputusan Kepala Desa Nania Nomor: 04 Tahun 2025</p>
+  </footer>
+
+</div><!-- end .page -->
+
+<script>
+  // ── QR Code via Google Charts API (reliable, scannable) ──
+  const pageUrl = window.location.href;
+  document.getElementById('qr-url-label').textContent = pageUrl;
+
+  // Build QR image using Google Charts — always works, no library needed
+  const qrSize = 180;
+  const encoded = encodeURIComponent(pageUrl);
+  const qrImg = document.createElement('img');
+  qrImg.src = `https://chart.googleapis.com/chart?cht=qr&chs=${qrSize}x${qrSize}&chl=${encoded}&chco=0a2e1a&chf=bg,s,ffffff&chld=H|2`;
+  qrImg.alt = 'QR Code PKK RW 02';
+  qrImg.style.cssText = 'border-radius:8px;border:3px solid #e8f5ee;display:block;';
+  qrImg.onerror = function() {
+    // Fallback: qr-server.com
+    this.src = `https://api.qrserver.com/v1/create-qr-code/?size=${qrSize}x${qrSize}&data=${encoded}&color=0a2e1a&bgcolor=ffffff&margin=2`;
+  };
+  document.getElementById("qrcode").appendChild(qrImg);
+
+  // Intersection Observer for scroll animations
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animationPlayState = 'running';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card, .desc-panel, .qr-section, footer, .section-label').forEach(el => {
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
